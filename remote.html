@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Control Remoto · FleetOps Grupo 06</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/univalle.svg">
+  <style>
+    @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-var.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-var.woff2") format("woff2"); font-weight: 100 800; }
+    :root {
+      --ink: #0f172a; --ink2: #334155; --muted: #64748b; --line: #e2e8f0;
+      --bg: #f8fafc; --navy: #0f2942; --accent: #2563eb; --green: #059669;
+      --sans: "Montserrat", system-ui, sans-serif; --mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); min-height: 100dvh; display: flex; flex-direction: column; }
+    header {
+      background: #fff; border-bottom: 1px solid var(--line); padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--navy); }
+    .brand img { height: 32px; border-radius: 4px; }
+    .status { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); color: var(--muted); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; }
+    .status.ok .dot { background: #10b981; }
+    .status.ok { color: var(--green); }
+
+    main { padding: 16px; display: flex; flex-direction: column; gap: 14px; max-width: 560px; width: 100%; margin: 0 auto; flex: 1; }
+    .now {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 18px;
+      box-shadow: 0 8px 24px -14px rgba(15,23,42,.15);
+    }
+    .now-meta { display: flex; justify-content: space-between; font: 700 12px var(--mono); color: var(--accent); text-transform: uppercase; }
+    .now-title { font: 800 20px/1.25 var(--sans); color: var(--ink); margin-top: 8px; }
+
+    .controls { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; }
+    .btn {
+      border: 0; border-radius: 16px; padding: 22px 16px; font: 700 18px var(--sans);
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .1s, opacity .15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-prev { background: #fff; color: var(--navy); border: 1.5px solid var(--line); }
+    .btn-next { background: var(--accent); color: #fff; box-shadow: 0 12px 24px -10px rgba(37,99,235,.55); }
+
+    .tools { display: flex; gap: 10px; }
+    .btn-sm {
+      flex: 1; border: 1px solid var(--line); background: #fff; color: var(--ink2);
+      border-radius: 12px; padding: 12px; font: 600 13.5px var(--sans); cursor: pointer;
+    }
+    .btn-sm:active { background: #eff6ff; color: var(--accent); }
+
+    .list-wrap {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 12px;
+      display: flex; flex-direction: column; gap: 4px; flex: 1;
+    }
+    .list-h { font: 700 11.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 1px; padding: 6px 8px; }
+    .sc-btn {
+      display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent;
+      padding: 10px 10px; border-radius: 10px; text-align: left; font: 600 14px/1.3 var(--sans);
+      color: var(--ink2); cursor: pointer;
+    }
+    .sc-btn.cur { background: #eff6ff; color: var(--accent); }
+    .sc-n { font: 700 12px var(--mono); background: #f1f5f9; color: var(--navy); padding: 4px 7px; border-radius: 6px; flex: none; }
+    .sc-btn.cur .sc-n { background: var(--accent); color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="assets/logos/univalle.svg" alt="Univalle">
+      <span>Control Remoto · Grupo 06</span>
+    </div>
+    <div class="status" id="st"><span class="dot"></span><span id="st-txt">Conectando...</span></div>
+  </header>
+
+  <main>
+    <div class="now">
+      <div class="now-meta">
+        <span id="now-num">ESCENA 01 / 20</span>
+        <span id="now-step">PASO 1 / 1</span>
+      </div>
+      <div class="now-title" id="now-title">Esperando pantalla principal...</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-prev" id="b-prev">◀ Anterior</button>
+      <button class="btn btn-next" id="b-next">Siguiente ▶</button>
+    </div>
+
+    <div class="tools">
+      <button class="btn-sm" id="b-ov">Mapa aéreo</button>
+      <button class="btn-sm" id="b-close">Cerrar visor</button>
+    </div>
+
+    <div class="list-wrap">
+      <div class="list-h">Saltar directo a una diapositiva</div>
+      <div id="sc-list"></div>
+    </div>
+  </main>
+
+  <script>
+    const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const wsUrl = `${proto}//${location.host}/ws`;
+    const stEl = document.getElementById('st');
+    const stTxt = document.getElementById('st-txt');
+    const nowNum = document.getElementById('now-num');
+    const nowStep = document.getElementById('now-step');
+    const nowTitle = document.getElementById('now-title');
+    const scList = document.getElementById('sc-list');
+    let ws = null;
+    let scenesCache = [];
+
+    function sendCmd(action, extra = {}) {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'cmd', action, ...extra }));
+      }
+    }
+
+    function renderScenes(curIdx) {
+      if (!scenesCache.length) return;
+      scList.innerHTML = scenesCache.map((s, idx) =>
+        `<button class="sc-btn${idx === curIdx ? ' cur' : ''}" data-i="${idx}">
+          <span class="sc-n">${s.num}</span>
+          <span>${s.title}</span>
+        </button>`
+      ).join('');
+      scList.querySelectorAll('.sc-btn').forEach((b) => {
+        b.addEventListener('click', () => sendCmd('goto', { sceneIdx: parseInt(b.dataset.i, 10) }));
+      });
+    }
+
+    function connect() {
+      ws = new WebSocket(wsUrl);
+      ws.onopen = () => {
+        stEl.classList.add('ok');
+        stTxt.textContent = 'En vivo';
+      };
+      ws.onclose = () => {
+        stEl.classList.remove('ok');
+        stTxt.textContent = 'Reconectando...';
+        setTimeout(connect, 1800);
+      };
+      ws.onmessage = (ev) => {
+        const d = JSON.parse(ev.data);
+        if (d.type === 'state') {
+          nowNum.textContent = `ESCENA ${d.sceneNum} / ${String(d.totalScenes).padStart(2, '0')}`;
+          nowStep.textContent = `PASO ${(d.beatIdx || 0) + 1} / ${d.totalBeats || 1}`;
+          nowTitle.textContent = d.sceneTitle || '';
+          if (Array.isArray(d.scenes) && d.scenes.length) scenesCache = d.scenes;
+          renderScenes(d.sceneIdx);
+        }
+      };
+    }
+
+    document.getElementById('b-prev').addEventListener('click', () => sendCmd('prev'));
+    document.getElementById('b-next').addEventListener('click', () => sendCmd('next'));
+    document.getElementById('b-ov').addEventListener('click', () => sendCmd('overview'));
+    document.getElementById('b-close').addEventListener('click', () => sendCmd('close_lightbox'));
+
+    connect();
+  </script>
+</body>
+</html>

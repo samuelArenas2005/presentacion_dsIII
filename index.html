@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FleetOps · Telemetría y Rutas — Grupo 06 · Universidad del Valle</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/univalle.svg">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div id="viewport" aria-label="Lienzo interactivo FleetOps Telemetría y Rutas">
+    <div id="stage">
+      <div id="world"></div>
+
+      <!-- HUD minimalista -->
+      <div id="hud">
+        <div class="hud-head">
+          <div class="hud-kicker" id="hud-kicker"></div>
+          <div class="hud-title" id="hud-title"></div>
+        </div>
+
+        <div class="hud-brand">
+          <img src="assets/logos/univalle.svg" alt="Universidad del Valle">
+          <div>
+            FleetOps
+            <small>Telemetría y Rutas · Grupo 06</small>
+          </div>
+        </div>
+
+        <div class="hud-progress" id="hud-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controles discretos e interactivos -->
+  <div class="hud-controls" role="toolbar" aria-label="Controles de presentación">
+    <button class="hud-btn" id="btn-prev" title="Paso anterior (Flecha izquierda)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <span class="hud-counter" id="hud-counter">01/23</span>
+    <button class="hud-btn" id="btn-next" title="Siguiente paso (Espacio / Flecha derecha)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <span class="hud-sep"></span>
+    <button class="hud-btn" id="btn-overview" title="Mapa espacial completo (O / Tab)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      Mapa
+    </button>
+    <button class="hud-btn" id="btn-menu" title="Índice de escenas por fase (M)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      Escenas
+    </button>
+    <button class="hud-btn" id="btn-help" title="Atajos de teclado (?)">?</button>
+  </div>
+
+  <div id="ov-hint">Vista espacial completa · Haz clic en cualquier escena para volar hacia ella (o presiona <b>Esc</b>)</div>
+  <div id="scene-menu"></div>
+
+  <!-- Visor Lightbox para diagramas y evidencias -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visor ampliado">
+    <div class="lb-card">
+      <div class="lb-head">
+        <div>
+          <div class="lb-title" id="lb-title"></div>
+          <div class="lb-cap" id="lb-cap"></div>
+        </div>
+        <div class="lb-actions">
+          <button class="lb-zbtn" id="lb-zout" title="Alejar (-)">−</button>
+          <button class="lb-zbtn" id="lb-zfit" title="Ajustar a pantalla">Ajustar</button>
+          <button class="lb-zbtn" id="lb-zin" title="Acercar (+)">+</button>
+          <button class="lb-close" id="lb-close" title="Cerrar (Esc)">✕</button>
+        </div>
+      </div>
+      <div class="lb-body" id="lb-body"></div>
+    </div>
+  </div>
+
+  <div id="help">
+    <div class="box">
+      <h3>Controles de Presentación</h3>
+      <div class="row"><span>Avanzar paso a paso</span><span><span class="kbd">Espacio</span> <span class="kbd">→</span> <span class="kbd">Clic</span></span></div>
+      <div class="row"><span>Retroceder paso</span><span><span class="kbd">←</span> <span class="kbd">Backspace</span></span></div>
+      <div class="row"><span>Mapa espacial de fases y escenas</span><span><span class="kbd">O</span> o <span class="kbd">Tab</span></span></div>
+      <div class="row"><span>Índice de escenas por fase</span><span><span class="kbd">M</span></span></div>
+      <div class="row"><span>Ampliar diagramas o capturas</span><span><span class="kbd">Clic en imagen</span></span></div>
+      <div class="row"><span>Cerrar visor / paneles</span><span><span class="kbd">Esc</span></span></div>
+      <div style="margin-top:14px;font-size:13px;color:var(--muted)">Haz clic en cualquier parte para cerrar esta ayuda.</div>
+    </div>
+  </div>
+
+  <!-- Librerías y motor (100 % compatible con file:// y sin conexión) -->
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/MotionPathPlugin.min.js"></script>
+  <script src="js/icons.data.js"></script>
+  <script src="js/kit.js"></script>
+  <script src="js/scenes/s00_portada.js"></script>
+  <script src="js/scenes/s00_indice.js"></script>
+  <script src="js/scenes/s01.js"></script>
+  <script src="js/scenes/s02.js"></script>
+  <script src="js/scenes/s03.js"></script>
+  <script src="js/scenes/s04.js"></script>
+  <script src="js/scenes/s05.js"></script>
+  <script src="js/scenes/s06.js"></script>
+  <script src="js/scenes/s07.js"></script>
+  <script src="js/scenes/s08.js"></script>
+  <script src="js/scenes/s08b_relacional.js"></script>
+  <script src="js/scenes/s09.js"></script>
+  <script src="js/scenes/s10.js"></script>
+  <script src="js/scenes/s11.js"></script>
+  <script src="js/scenes/s12.js"></script>
+  <script src="js/scenes/s13.js"></script>
+  <script src="js/scenes/s13a_pr_protegido.js"></script>
+  <script src="js/scenes/s13b_pr_agent.js"></script>
+  <script src="js/scenes/s14.js"></script>
+  <script src="js/scenes/s14b_cd.js"></script>
+  <script src="js/scenes/s15.js"></script>
+  <script src="js/scenes/s16.js"></script>
+  <script src="js/scenes/s17.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
