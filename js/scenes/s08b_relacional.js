@@ -9,7 +9,7 @@ window.SCENES.push({
   kicker: 'Fase 2 · Diseño · Persistencia y Patrones (DAS §10.3)',
   title: 'Modelo Relacional y Patrones por Tabla',
   sub: 'Base de datos propia PostgreSQL 16 (contenedor Docker en la EC2) bajo el patrón Database-per-Service.',
-  pos: { x: 7200, y: 3100 },
+  pos: { x: 9600, y: 3100 },
   beats: [
     {
       caption: '',

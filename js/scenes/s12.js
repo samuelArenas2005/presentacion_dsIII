@@ -26,8 +26,9 @@ window.SCENES.push({
               'Revisión automática de commits y PRs con PR-Agent + DeepSeek en GitHub Actions',
               'Arquitectura CI/CD y flujos automatizados con GitHub Actions + Docker Hub',
               'Configuración del servidor AWS EC2 (Nginx + SSL) y endpoint /health en producción',
-              'HU-03 (Finalizar ruta) y mensajería AWS SNS + SQS funcionando en producción',
+              'Mensajería AWS SNS + SQS en producción (ARN y datos de integración)',
               'README del proyecto, Licencia MIT y análisis estático con SonarCloud',
+              'Desarrollo de las Historias de Usuario en orden: HU-01, HU-02, HU-03, HU-04 y HU-05',
             ],
             '#7c3aed'
           ),

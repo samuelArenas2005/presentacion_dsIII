@@ -9,7 +9,7 @@ window.SCENES.push({
   kicker: 'Fase 2 · Diseño · Arquetipo Base',
   title: 'Arquetipo Inicial: Clean Architecture en Capas',
   sub: 'Estructura del repositorio y cómo se relacionan las capas sin acoplamiento.',
-  pos: { x: 14400, y: 3100 },
+  pos: { x: 16800, y: 3100 },
   beats: [
     {
       caption: '<b>Arquetipo en capas:</b> haz clic sobre cualquier carpeta o capa 3D para extraerla y ver su rol en el flujo.',
