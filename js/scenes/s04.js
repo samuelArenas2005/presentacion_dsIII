@@ -75,7 +75,7 @@ window.SCENES.push({
           { id: 'HU-02', title: 'Consultar ruta activa e historial propio del conductor (JWT)', actor: 'Conductor', owner: 'Samuel', moscow: 'Must', pts: 5, sp: 2, done: false, st: 'En desarrollo' },
           { id: 'HU-03', title: 'Finalizar ruta y calcular distancia Haversine', actor: 'Conductor', owner: 'Sofía', moscow: 'Must', pts: 13, sp: 1, done: false, st: 'En desarrollo' },
           { id: 'HU-04', title: 'Procesar interrupción por incidente grave', actor: 'MS Incidentes', owner: 'Juan', moscow: 'Must', pts: 8, sp: 1, done: true, st: 'Entregada' },
-          { id: 'HU-05', title: 'Consultar listado y detalle histórico de rutas', actor: 'Gerencia / Reportes', owner: 'Miguel', moscow: 'Must', pts: 2, sp: 2, done: false, st: 'En desarrollo' },
+          { id: 'HU-05', title: 'Consultar listado y detalle histórico de rutas', actor: 'Gerencia / Reportes', owner: 'Miguel', moscow: 'Must', pts: 2, sp: 2, done: true, st: 'Entregada' },
           { id: 'HU-06', title: 'Endpoint de salud y diagnóstico /health', actor: 'DevOps / ALB', owner: 'Sara', moscow: 'Should', pts: 3, sp: 2, done: false, st: 'En desarrollo' },
         ];
 
