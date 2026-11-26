@@ -25,7 +25,7 @@ window.SCENES.push({
               'Norma ISO/IEC 25010:2023 y tabla de Atributos de Calidad vs. Patrones del DAS',
               'Especificación Técnica: Endpoints REST, Eventos AWS SNS/SQS y Modelo Relacional',
               'Diagrama UML de Componentes, Tecnologías y Librerías del proyecto',
-              'Diagrama Físico y Diagrama de Despliegue en AWS + Supabase',
+              'Diagrama Físico y Diagrama de Despliegue en AWS (EC2 + PostgreSQL + SNS/SQS)',
               'Arquetipo Inicial: estructura de carpetas y flujo entre capas',
             ],
             '#059669'

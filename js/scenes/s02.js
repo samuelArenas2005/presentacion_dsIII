@@ -323,7 +323,7 @@ window.SCENES.push({
             steps: [
               { short: 'Móvil → Gateway', title: 'Conductor inicia la ruta desde su celular', desc: 'Toca "Iniciar Ruta"; la petición pasa por el API Gateway (simulado) hacia nuestro endpoint POST /route/start.' },
               { short: 'Validar REST', title: 'Consultas síncronas a Asignaciones y Vehículos', desc: 'Validamos que la asignación exista y esté PENDIENTE, y obtenemos odómetro (km) y ubicación actual del vehículo.' },
-              { short: 'Guardar BD', title: 'Persistencia en nuestra BD (PostgreSQL / Supabase)', desc: 'Guardamos la ruta EN_CURSO con odómetro y ubicación inicial, y registramos route_started_event en outbox_events.' },
+              { short: 'Guardar BD', title: 'Persistencia en nuestra BD (PostgreSQL 16)', desc: 'Guardamos la ruta EN_CURSO con odómetro y ubicación inicial, y registramos route_started_event en outbox_events.' },
               { short: 'Publicar SNS', title: 'Outbox Worker publica en AWS SNS', desc: 'El evento viaja de forma garantizada al tópico SNS fleetops-events llevando ruta, odómetro inicial y coordenadas.' },
               { short: 'Fan-out SQS', title: 'AWS SNS distribuye a colas AWS SQS', desc: 'SNS replica automáticamente el mensaje en las colas SQS independientes de cada microservicio suscriptor.' },
               { short: 'Suscriptores', title: 'Asignaciones, Vehículos, Combustible y Reportes escuchan', desc: 'Asignaciones y Vehículos actualizan sus estados; Combustible y Reportes reciben toda la información en vivo (ECST).' },
@@ -423,7 +423,7 @@ window.SCENES.push({
                       </g>`,
                   })}
 
-                  <!-- BASE DE DATOS POSTGRESQL / SUPABASE -->
+                  <!-- BASE DE DATOS POSTGRESQL 16 -->
                   <g id="f1-n-db" class="s02-node">
                     <rect class="s02-ring" x="804" y="198" width="270" height="190" rx="18" fill="none" stroke="#2563eb" stroke-width="3" opacity="0"/>
                     <rect class="s02-bg" x="808" y="202" width="262" height="182" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#s02-sh)"/>
@@ -661,7 +661,7 @@ window.SCENES.push({
                     <text id="f2-calc-st" x="536" y="474.5" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#475569">Pendiente de cálculo...</text>
                   </g>
 
-                  <!-- BASE DE DATOS POSTGRESQL / SUPABASE -->
+                  <!-- BASE DE DATOS POSTGRESQL 16 -->
                   <g id="f2-n-db" class="s02-node">
                     <rect class="s02-ring" x="804" y="84" width="270" height="282" rx="18" fill="none" stroke="#059669" stroke-width="3" opacity="0"/>
                     <rect class="s02-bg" x="808" y="88" width="262" height="274" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#s02-sh)"/>
@@ -926,7 +926,7 @@ window.SCENES.push({
                     <text id="f3-wrk-st" x="668" y="469.5" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#475569">Escuchando SQS...</text>
                   </g>
 
-                  <!-- BASE DE DATOS POSTGRESQL / SUPABASE -->
+                  <!-- BASE DE DATOS POSTGRESQL 16 -->
                   <g id="f3-n-db" class="s02-node">
                     <rect class="s02-ring" x="888" y="102" width="222" height="256" rx="18" fill="none" stroke="#dc2626" stroke-width="3" opacity="0"/>
                     <rect class="s02-bg" x="892" y="106" width="214" height="248" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#s02-sh)"/>

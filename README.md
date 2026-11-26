@@ -35,4 +35,5 @@ Coloca tus capturas con los nombres exactos en `assets/evidencias/` para que se 
 | `produccion_health_swagger.png` | 15 | Respuesta de `https://fleetops-telemetria.duckdns.org/health` (`UP`). |
 | `produccion_health_swagger_2.png` | 15 | Documentación interactiva Swagger en `https://fleetops-telemetria.duckdns.org/docs`. |
 | `github_readme_mit.png` | 16 | `README.md` renderizado en GitHub con badges y archivo `LICENSE` (MIT). |
+| `sns_suscripcion_filtro.png` | 23 | Suscripción SNS `fleetops-eventos` → SQS `telemetria-eventos` Confirmada, con entrega sin procesar y filtro por `tipo_evento`. |
 | `sonarcloud_dashboard.png` | 16 | Dashboard de SonarCloud (`FleetOpsProyect_grupo_06_Telemetria`) con Quality Gate Passed y cobertura. |

@@ -12,7 +12,7 @@ window.SCENES.push({
   pos: { x: 8400, y: 6200 },
   beats: [
     {
-      caption: '<b>Avance transparente:</b> ya entregamos <b>HU-01</b> y <b>HU-04</b>; continuamos con las HUs restantes, <b>AWS SNS/SQS</b> e integración con el ecosistema.',
+      caption: '<b>Avance transparente:</b> ya entregamos <b>HU-01</b>, <b>HU-03</b> y <b>HU-04</b> con mensajería <b>AWS SNS/SQS</b> en producción; continuamos con las HUs restantes e integración con el ecosistema.',
       run(kit, tl, at) {
         kit.box('doneCard', {
           x: 84, y: 210, w: 860, h: 430, cls: 'card',
@@ -25,7 +25,7 @@ window.SCENES.push({
             <div class="checks" id="s17-done" style="flex:1;justify-content:space-between;gap:14px">
               <div class="ck" style="font-size:18px;line-height:1.4;align-items:flex-start"><span class="bx" style="width:26px;height:26px;margin-top:2px">${window.I('check')}</span><span><b>Análisis y Diseño:</b> Product Backlog (6 HUs), ISO 25010, DAS y diagramas UML / Físico / Despliegue.</span></div>
               <div class="ck" style="font-size:18px;line-height:1.4;align-items:flex-start"><span class="bx" style="width:26px;height:26px;margin-top:2px">${window.I('check')}</span><span><b>Arquetipo Clean Architecture:</b> FastAPI, SQLAlchemy, Pydantic y Docker multi-stage.</span></div>
-              <div class="ck" style="font-size:18px;line-height:1.4;align-items:flex-start"><span class="bx" style="width:26px;height:26px;margin-top:2px">${window.I('check')}</span><span><b>HU-01</b> (Iniciar ruta) y <b>HU-04</b> (Interrupción por incidente grave) implementadas y verificadas.</span></div>
+              <div class="ck" style="font-size:18px;line-height:1.4;align-items:flex-start"><span class="bx" style="width:26px;height:26px;margin-top:2px">${window.I('check')}</span><span><b>HU-01</b> (Iniciar ruta), <b>HU-03</b> (Finalizar ruta · Haversine) y <b>HU-04</b> (Interrupción) con eventos en <b>AWS SNS/SQS</b>.</span></div>
               <div class="ck" style="font-size:18px;line-height:1.4;align-items:flex-start"><span class="bx" style="width:26px;height:26px;margin-top:2px">${window.I('check')}</span><span><b>DevOps en vivo:</b> CI/CD, PR-Agent, SonarCloud y AWS EC2 con HTTPS (DuckDNS + Certbot).</span></div>
             </div>`,
         });
@@ -39,8 +39,8 @@ window.SCENES.push({
               <span class="st-dot wip" style="font-size:14px">Sprint Actual</span>
             </div>
             <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;font:500 17.5px/1.4 var(--sans);color:var(--ink2)">
-              <div>• <b>Historias pendientes:</b> completar <b>HU-02</b> (rutas JWT), <b>HU-03</b> (Haversine), <b>HU-05</b> (historial) y <b>HU-06</b> (health SNS/SQS).</div>
-              <div>• <b>Mensajería AWS:</b> conexión productiva hacia <b>SNS y SQS</b> (<code>fleetops-events</code>, <code>q.telemetria</code> y DLQ).</div>
+              <div>• <b>Historias pendientes:</b> completar <b>HU-02</b> (rutas JWT) y <b>HU-05</b> (historial).</div>
+              <div>• <b>Contratos de eventos:</b> acordar con Asignaciones, Vehículos e Incidentes los eventos y sus suscripciones al tópico <code>fleetops-eventos</code>.</div>
               <div>• <b>Observabilidad:</b> configurar <b>Prometheus</b> y <b>Grafana</b> para métricas y alertas en producción.</div>
               <div>• <b>Integración y Gateway:</b> pruebas E2E con el ecosistema e integración detrás del <b>API Gateway</b> de FleetOps.</div>
             </div>`,

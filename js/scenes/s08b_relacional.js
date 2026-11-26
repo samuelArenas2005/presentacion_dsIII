@@ -8,7 +8,7 @@ window.SCENES.push({
   phase: 'Fase 2 · Diseño',
   kicker: 'Fase 2 · Diseño · Persistencia y Patrones (DAS §10.3)',
   title: 'Modelo Relacional y Patrones por Tabla',
-  sub: 'Base de datos propia PostgreSQL (Supabase) bajo el patrón Database-per-Service.',
+  sub: 'Base de datos propia PostgreSQL 16 (contenedor Docker en la EC2) bajo el patrón Database-per-Service.',
   pos: { x: 7200, y: 3100 },
   beats: [
     {
@@ -18,7 +18,7 @@ window.SCENES.push({
           x: 84, y: 185, w: 960, h: 715,
           html: window.Hx.diagram(
             'modelo_relacional.png',
-            'Modelo Relacional · PostgreSQL (Supabase)',
+            'Modelo Relacional · PostgreSQL 16',
             'Tablas routes, outbox_events, processed_events, events y logs bajo Database-per-Service.'
           ),
         });
