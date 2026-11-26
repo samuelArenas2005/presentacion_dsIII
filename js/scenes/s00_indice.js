@@ -59,8 +59,10 @@ window.SCENES.push({
                 [18, 'Integración Continua (CI) en GitHub Actions'],
                 [19, 'Entrega Continua (CD), Docker Hub y Despliegue'],
                 [20, 'Servidor AWS EC2 y Endpoint /health en Producción'],
-                [21, 'README, Licencia MIT y SonarCloud Quality Gate'],
-                [22, 'Estado Actual, Próximos Pasos y Conclusiones'],
+                [21, 'HU-03: Finalizar Ruta y Calcular la Distancia'],
+                [22, 'Mensajería con AWS SNS + SQS'],
+                [23, 'README, Licencia MIT y SonarCloud Quality Gate'],
+                [24, 'Estado Actual, Próximos Pasos y Conclusiones'],
               ])}
             </div>`,
         });

@@ -8,7 +8,7 @@ window.SCENES.push({
   phase: 'Fase 3 · Desarrollo',
   kicker: 'Fase 3 · Desarrollo · Infraestructura y Producción',
   title: 'Servidor AWS EC2 y Demostración de /health en Vivo',
-  sub: 'EC2 Ubuntu + Nginx + Certbot SSL + DuckDNS sirviendo el contenedor en HTTPS.',
+  sub: 'EC2 Amazon Linux 2023 + Nginx + Certbot SSL + DuckDNS sirviendo el contenedor en HTTPS.',
   pos: { x: 14400, y: 4650 },
   beats: [
     {
@@ -20,7 +20,7 @@ window.SCENES.push({
           html: `
             <div style="display:flex;align-items:center;justify-content:space-between">
               <div style="display:flex;align-items:center;gap:10px;font:700 17px var(--sans);color:var(--navy)">
-                ${window.L('aws', 24)} AWS EC2 · Ubuntu · Producción
+                ${window.L('aws', 24)} AWS EC2 · Amazon Linux 2023 · t3.micro
               </div>
               <span class="mono" style="font-size:13px;color:var(--green);font-weight:700">HTTPS 443</span>
             </div>
@@ -28,7 +28,7 @@ window.SCENES.push({
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
               <div class="ctr-3d" style="padding:14px">
                 <div style="display:flex;align-items:center;gap:8px;font:700 15px var(--sans)">${window.L('nginx', 22)} Nginx</div>
-                <div style="font:500 13.5px/1.45 var(--sans);color:var(--muted);margin-top:6px">Proxy inverso a <code>:8000</code> + DuckDNS</div>
+                <div style="font:500 13.5px/1.45 var(--sans);color:var(--muted);margin-top:6px">Solo HTTPS y proxy inverso a <code>:8000</code></div>
               </div>
               <div class="ctr-3d" style="padding:14px">
                 <div style="display:flex;align-items:center;gap:8px;font:700 15px var(--sans)">${window.L('letsencrypt', 22)} Certbot</div>
@@ -36,7 +36,7 @@ window.SCENES.push({
               </div>
               <div class="ctr-3d active" style="padding:14px">
                 <div style="display:flex;align-items:center;gap:8px;font:700 15px var(--sans)">${window.L('docker', 22)} Docker</div>
-                <div style="font:500 13.5px/1.45 var(--sans);color:var(--muted);margin-top:6px">FastAPI slim + <code>appuser</code></div>
+                <div style="font:500 13.5px/1.45 var(--sans);color:var(--muted);margin-top:6px">App FastAPI + PostgreSQL 16</div>
               </div>
             </div>
 

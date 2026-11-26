@@ -19,7 +19,7 @@ window.SCENES.push({
           html: window.Hx.diagram(
             'diagrama_componentes.jpg',
             'Diagrama UML de Componentes — FleetOps Telemetría',
-            'Frontend Next.js, API Gateway, capas Clean Architecture en FastAPI, Tests, Supabase PostgreSQL y AWS SNS/SQS.'
+            'Frontend Next.js, API Gateway, capas Clean Architecture en FastAPI, Tests, PostgreSQL y AWS SNS/SQS.'
           ),
         });
 
@@ -43,7 +43,7 @@ window.SCENES.push({
           { g: 'core', lg: 'fastapi', name: 'FastAPI + Uvicorn', desc: 'API REST asíncrona + Swagger.' },
           { g: 'core', lg: 'pydantic', name: 'Pydantic v2', desc: 'DTOs y configuración por .env.' },
           { g: 'core', lg: 'sqlalchemy', name: 'SQLAlchemy + Alembic', desc: 'ORM ACID y migraciones.' },
-          { g: 'core', lg: 'postgresql', name: 'PostgreSQL / Supabase', desc: 'Base de datos propia del servicio.' },
+          { g: 'core', lg: 'postgresql', name: 'PostgreSQL 16', desc: 'BD propia del servicio en Docker.' },
           { g: 'core', lg: 'jwt', name: 'PyJWT + httpx', desc: 'Auth JWT + cliente HTTP con CB.' },
           { g: 'qa', lg: 'aws', name: 'AWS EC2 + SNS/SQS', desc: 'Producción y bus de eventos.' },
           { g: 'qa', lg: 'docker', name: 'Docker Multi-stage', desc: 'Contenedor slim no-root.' },

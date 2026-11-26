@@ -89,7 +89,7 @@ window.SCENES.push({
           ],
           nobs: [
             ['Desempeño', 'Índices Compuestos + Paginación', 'Índices (estado, hora_inicio) < 1 s y (asignacion_id, estado) + conductor_id < 200 ms.'],
-            ['Recuperación', 'Snapshots BD + AWS SQS Durable', 'Respaldos automáticos en Supabase y persistencia de colas SQS + Dead Letter Queue.'],
+            ['Recuperación', 'Volumen BD + AWS SQS Durable', 'Volumen persistente de PostgreSQL en Docker y persistencia de colas SQS + Dead Letter Queue.'],
             ['Resistencia', 'Rate Limiting + Tope size=100', 'Protección contra ráfagas en API Gateway y paginación acotada en consultas.'],
             ['Modularidad', 'Arquitectura Multicapa + Puertos', 'Capas presentation / application / domain / infrastructure / core con contratos claros.'],
             ['Adaptabilidad', 'Database-per-Service + Docker', 'Base PostgreSQL exclusiva sin FKs externas e imagen multi-stage idéntica en local y EC2.'],
