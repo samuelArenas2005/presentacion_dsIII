@@ -9,7 +9,7 @@ window.SCENES.push({
   kicker: 'Fase 3 · Desarrollo · Documentación y Calidad Estática',
   title: 'README, Licencia MIT y Análisis Estático SonarCloud',
   sub: 'Onboarding claro del repositorio, licenciamiento abierto y Quality Gate continuo.',
-  pos: { x: 21600, y: 4650 },
+  pos: { x: 28800, y: 4650 },
   beats: [
     {
       caption: '',

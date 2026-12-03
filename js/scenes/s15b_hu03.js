@@ -9,7 +9,7 @@ window.SCENES.push({
   kicker: 'Fase 3 · Desarrollo · Historia de Usuario HU-03',
   title: 'HU-03 · Finalizar Ruta y Calcular la Distancia',
   sub: 'El conductor termina su viaje y el sistema calcula los kilómetros recorridos.',
-  pos: { x: 16800, y: 4650 },
+  pos: { x: 21600, y: 4650 },
   beats: [
     {
       caption: '<b>Finalizar ruta:</b> el conductor termina el viaje, calculamos los kilómetros con <b>Haversine</b> y cerramos la ruta.',

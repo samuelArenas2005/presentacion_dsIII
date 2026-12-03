@@ -9,7 +9,7 @@ window.SCENES.push({
   kicker: 'Fase 3 · Desarrollo · Historia de Usuario HU-05',
   title: 'HU-05 · Historial y Auditoría de Rutas',
   sub: 'La Gerencia consulta rutas con filtros, paginación y orden estable para auditoría y KPIs.',
-  pos: { x: 24000, y: 4650 },
+  pos: { x: 26400, y: 4650 },
   beats: [
     /* ── Beat 1: Flujo de la consulta GET /route ── */
     {

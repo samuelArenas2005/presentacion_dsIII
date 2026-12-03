@@ -9,7 +9,7 @@ window.SCENES.push({
   kicker: 'Fase 3 · Desarrollo · Mensajería AWS',
   title: 'Mensajería con AWS SNS + SQS',
   sub: 'Cómo se avisan los microservicios entre sí sin perder mensajes.',
-  pos: { x: 19200, y: 4650 },
+  pos: { x: 24000, y: 4650 },
   beats: [
     {
       caption: '<b>SNS avisa a todos y SQS guarda los mensajes</b> hasta que cada servicio los lee. Así ningún aviso se pierde si un servicio está caído.',
