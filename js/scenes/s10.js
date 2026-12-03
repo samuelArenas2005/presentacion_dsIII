@@ -9,7 +9,7 @@ window.SCENES.push({
   kicker: 'Fase 2 · Diseño · Vista Física y Despliegue',
   title: 'Arquitectura Física y Despliegue en Nube',
   sub: 'Topología de red: AWS EC2 con la app y PostgreSQL 16 en Docker, y mensajería con AWS SNS/SQS.',
-  pos: { x: 12000, y: 3100 },
+  pos: { x: 14400, y: 3100 },
   beats: [
     {
       caption: '<b>Flujo de red en producción:</b> tráfico cifrado HTTPS desde clientes vía DNS/Gateway hasta el contenedor FastAPI en <b>AWS EC2</b>, con <b>PostgreSQL 16</b> en Docker en la misma EC2 y <b>AWS SNS/SQS</b>.',

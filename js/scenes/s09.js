@@ -9,7 +9,7 @@ window.SCENES.push({
   kicker: 'Fase 2 · Diseño · UML y Stack Tecnológico',
   title: 'Diagrama UML de Componentes, Tecnologías y Librerías',
   sub: 'Estructura modular de componentes y propósito de cada librería usada en código y CI.',
-  pos: { x: 9600, y: 3100 },
+  pos: { x: 12000, y: 3100 },
   beats: [
     {
       caption: '<b>Diagrama UML de Componentes:</b> ilustra el desacoplamiento entre Frontend, API Gateway, las 5 capas de FastAPI, PostgreSQL y AWS SNS/SQS.',

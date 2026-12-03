@@ -8,7 +8,7 @@ window.SCENES.push({
   phase: 'Fase 1 · Análisis',
   kicker: 'Fase 1 · Análisis · Product Backlog',
   title: 'Product Backlog: Historias de Usuario y Estimación',
-  sub: '6 Historias de Usuario · 44 puntos Fibonacci · 2 Sprints · Priorización MoSCoW y responsables.',
+  sub: '6 Historias de Usuario · 44 puntos Fibonacci · 2 Sprints · 100 % completado (HU-01 a HU-06).',
   pos: { x: 2400, y: 1550 },
   beats: [
     {
@@ -32,7 +32,7 @@ window.SCENES.push({
                 <span style="width:40px;height:40px;color:var(--navy);display:grid;place-items:center">${window.I('target')}</span>
               </div>
               <div style="background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow)">
-                <div><div style="font:600 12px var(--mono);color:var(--muted);text-transform:uppercase">Avance Funcional</div><div style="font:800 28px/1.15 var(--sans);color:var(--green);margin-top:4px">HU-01 · HU-04</div></div>
+                <div><div style="font:600 12px var(--mono);color:var(--muted);text-transform:uppercase">Avance Funcional</div><div style="font:800 28px/1.15 var(--sans);color:var(--green);margin-top:4px">6 / 6 HUs (100 %)</div></div>
                 <span style="width:40px;height:40px;color:var(--green);display:grid;place-items:center">${window.I('circle-check')}</span>
               </div>
             </div>`,
@@ -72,11 +72,11 @@ window.SCENES.push({
 
         const ROWS = [
           { id: 'HU-01', title: 'Iniciar ruta asociada a asignación activa', actor: 'Conductor', owner: 'Juanes', moscow: 'Must', pts: 13, sp: 1, done: true, st: 'Entregada' },
-          { id: 'HU-02', title: 'Consultar ruta activa e historial propio del conductor (JWT)', actor: 'Conductor', owner: 'Samuel', moscow: 'Must', pts: 5, sp: 2, done: false, st: 'En desarrollo' },
-          { id: 'HU-03', title: 'Finalizar ruta y calcular distancia Haversine', actor: 'Conductor', owner: 'Sofía', moscow: 'Must', pts: 13, sp: 1, done: false, st: 'En desarrollo' },
+          { id: 'HU-02', title: 'Consultar ruta activa e historial propio del conductor (JWT)', actor: 'Conductor', owner: 'Samuel', moscow: 'Must', pts: 5, sp: 2, done: true, st: 'Entregada' },
+          { id: 'HU-03', title: 'Finalizar ruta y calcular distancia Haversine', actor: 'Conductor', owner: 'Sofía', moscow: 'Must', pts: 13, sp: 1, done: true, st: 'Entregada' },
           { id: 'HU-04', title: 'Procesar interrupción por incidente grave', actor: 'MS Incidentes', owner: 'Juan', moscow: 'Must', pts: 8, sp: 1, done: true, st: 'Entregada' },
           { id: 'HU-05', title: 'Consultar listado y detalle histórico de rutas', actor: 'Gerencia / Reportes', owner: 'Miguel', moscow: 'Must', pts: 2, sp: 2, done: true, st: 'Entregada' },
-          { id: 'HU-06', title: 'Endpoint de salud y diagnóstico /health', actor: 'DevOps / ALB', owner: 'Sara', moscow: 'Should', pts: 3, sp: 2, done: false, st: 'En desarrollo' },
+          { id: 'HU-06', title: 'Endpoint de salud y diagnóstico /health', actor: 'DevOps / ALB', owner: 'Sara', moscow: 'Should', pts: 3, sp: 2, done: true, st: 'Entregada' },
         ];
 
         const renderRows = (sp) => {

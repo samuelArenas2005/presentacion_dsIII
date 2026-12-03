@@ -9,7 +9,7 @@ window.SCENES.push({
   kicker: 'Fase 3 · Desarrollo · Puerta de Entrada y Seguridad',
   title: 'API Gateway, Cognito y Enrutamiento',
   sub: 'Puerta de entrada única para todos los microservicios con Rate Limiting, validación JWT y roles en AWS Cognito.',
-  pos: { x: 19200, y: 4650 },
+  pos: { x: 24000, y: 4650 },
   beats: [
     /* ── Beat 1: Flujo de petición + Concepto + Rutas ── */
     {

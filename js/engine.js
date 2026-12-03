@@ -186,8 +186,8 @@
     scenes.forEach((sc, idx) => { sc.num = String(idx + 1).padStart(2, '0'); });
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'world-map-links');
-    svg.setAttribute('width', '34000');
-    svg.setAttribute('height', '9000');
+    svg.setAttribute('width', '28000');
+    svg.setAttribute('height', '10500');
     world.appendChild(svg);
 
     for (let i = 0; i < scenes.length - 1; i++) {
