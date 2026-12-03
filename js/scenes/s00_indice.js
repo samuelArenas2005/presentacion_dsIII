@@ -23,9 +23,9 @@ window.SCENES.push({
         ]],
         ['Seguridad y demo', [
           ['s18_seguridad', 'Pruebas de seguridad con ZAP y Strix'],
-          ['s16c_seguridad', 'Hallazgos de OWASP ZAP'],
           ['s16d_ev_fila1', 'Evidencia: HSTS en Nginx'],
           ['s16e_ev_fila2', 'Evidencia: cabeceras de la API'],
+          ['s16c_seguridad', 'Hallazgos de OWASP ZAP'],
           ['s18_demo', 'Demo de Telemetría'],
         ]],
       ];

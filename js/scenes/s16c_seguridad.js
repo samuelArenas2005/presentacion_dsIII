@@ -73,7 +73,7 @@ window.SCENES.push({
     },
     /* ── Beat 2: Resumen en 3 pasos ── */
     {
-      caption: '<b>En resumen:</b> revisamos, corregimos y volvimos a revisar. En las dos diapositivas siguientes está la evidencia de cada fila.',
+      caption: '<b>En resumen:</b> revisamos, corregimos y volvimos a revisar. La evidencia de cada fila está en las dos diapositivas anteriores.',
       run(kit, tl, at) {
         const paso = (n, ico, color, t, d) => `
           <div style="flex:1;display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 18px">
