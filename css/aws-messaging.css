@@ -1,0 +1,116 @@
+/* Dos lecciones: publicación y consumo. */
+.aws-comms {
+  display: grid;
+  grid-template-columns: 1192px minmax(0, 1fr);
+  gap: 19px;
+  height: 100%;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--page);
+  box-shadow: var(--shadow);
+}
+.aws-comms button { font-family: inherit; cursor: pointer; }
+.aws-comms button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.aws-comms button:disabled { cursor: default; opacity: .46; }
+.aws-lesson { display: flex; flex-direction: column; min-width: 0; }
+.aws-kicker { color: var(--accent); font: 750 15px/1.2 var(--mono); letter-spacing: .075em; }
+.aws-heading h2 { margin: 5px 0; font-size: 38px; letter-spacing: -.027em; }
+.aws-heading p { margin: 0; font-size: 20px; color: var(--ink2); line-height: 1.35; }
+.aws-toolbar, .aws-scenarios, .aws-footer { display: flex; align-items: center; gap: 9px; }
+.aws-toolbar { margin: 16px 0 12px; justify-content: space-between; }
+.aws-btn {
+  padding: 9px 12px;
+  border: 1px solid var(--line2);
+  border-radius: 9px;
+  background: var(--page);
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 680;
+  line-height: 1.18;
+}
+.aws-btn:not(:disabled):hover { border-color: var(--accent); }
+.aws-scenario {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: var(--accent-bg);
+  color: #184992;
+  font-size: 19px;
+}
+.aws-scenario[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: var(--page); }
+.aws-map {
+  position: relative;
+  width: 1150px;
+  height: 338px;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-sizing: content-box;
+  background: radial-gradient(circle, #dce5f2 1px, var(--subtle) 1.5px) 0 0 / 17px 17px;
+}
+.aws-wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aws-wires > path { fill: none; stroke: var(--soft); stroke-width: 2.5; }
+.aws-wires > path.is-traced { stroke: var(--accent); stroke-width: 3; }
+.aws-wires > [data-wire="timeout"].is-traced { stroke: var(--orange-d); }
+.aws-packet { visibility: hidden; fill: var(--accent); stroke: var(--page); stroke-width: 2.5; }
+.aws-packet.is-moving { visibility: visible; }
+.aws-map-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  height: 88px;
+  padding: 10px 13px;
+  border: 2px solid var(--line2);
+  border-radius: 12px;
+  background: var(--page);
+  color: var(--ink);
+  transition: background .2s ease, border-color .2s ease;
+}
+.aws-map-node span { color: var(--muted); font: 690 12px/1.15 var(--mono); letter-spacing: .02em; }
+.aws-map-node strong { font-size: 20px; line-height: 1.12; }
+.aws-map-node small { color: var(--ink2); font-size: 14px; line-height: 1.12; }
+.aws-map-node.is-visited { border-color: #8db2ec; }
+.aws-map-node.is-active { border-color: var(--accent); background: var(--accent-bg); }
+.aws-map-node.is-warn { border-color: var(--orange-d); background: var(--orange-bg); }
+.aws-callout {
+  display: grid;
+  grid-template-columns: minmax(165px, auto) 1fr;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: start;
+  gap: 4px 15px;
+  min-height: 118px;
+  margin-top: 13px;
+  padding: 13px 16px;
+  border-left: 4px solid var(--accent);
+  border-radius: 9px;
+  background: var(--subtle);
+  color: var(--navy);
+}
+.aws-callout strong { font-size: 23px; line-height: 1.2; }
+.aws-callout [data-flow-text] { grid-column: 2; color: var(--ink2); font-size: 19px; line-height: 1.32; }
+.aws-state {
+  grid-row: span 2;
+  align-self: start;
+  justify-self: start;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--accent-bg);
+  color: #184992;
+  font: 720 13px/1.15 var(--mono);
+}
+.aws-state[data-tone="warn"] { background: var(--orange-bg); color: #92400e; }
+.aws-footer { justify-content: space-between; margin-top: 11px; color: var(--muted); font-size: 16px; }
+.aws-side { display: grid; gap: 10px; align-content: start; padding-left: 17px; border-left: 1px solid var(--line); min-width: 0; }
+.aws-side h3 { margin: 5px 0 2px; color: var(--navy); font-size: 27px; }
+.aws-rule { padding: 18px 20px; border-radius: 12px; background: var(--accent-bg); color: var(--navy); }
+.aws-rule strong { font-size: 21px; }
+.aws-rule p { margin: 8px 0 0; color: var(--ink2); font-size: 18px; line-height: 1.4; }
+.aws-evidence-frame .ev-body { min-height: 0; }
+.aws-evidence-frame .ev-body > img { position: absolute; inset: 0; }
+.aws-evidence-frame .ev-slot:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .aws-map-node { transition: none; } }

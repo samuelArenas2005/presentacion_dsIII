@@ -1,0 +1,66 @@
+/* Agenda, infraestructura y separadores de la exposición. */
+.presentation-agenda {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px;
+  align-content: start;
+}
+.presentation-agenda section, .presentation-panel {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--page);
+  box-shadow: var(--shadow);
+}
+.presentation-agenda section { padding: 23px 26px; }
+.presentation-label {
+  color: var(--accent);
+  font: 700 16px/1.15 var(--mono);
+  letter-spacing: .06em;
+}
+.presentation-agenda h2 { margin: 8px 0 12px; color: var(--navy); font-size: 29px; }
+.presentation-agenda ul { margin: 0; padding: 0; list-style: none; }
+.presentation-agenda li + li { margin-top: 6px; }
+.presentation-agenda button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--subtle);
+  color: var(--ink2);
+  text-align: left;
+  font: 630 20px/1.2 var(--sans);
+  cursor: pointer;
+}
+.presentation-agenda button:hover, .presentation-agenda button:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.presentation-agenda-num { padding-left: 14px; color: var(--accent); font: 680 17px/1 var(--mono); white-space: nowrap; }
+.presentation-panel {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  padding: 35px 38px;
+  color: var(--ink2);
+}
+.presentation-panel h2 { margin: 11px 0 15px; color: var(--navy); font-size: 40px; line-height: 1.14; }
+.presentation-panel p { margin: 0; font-size: 23px; line-height: 1.5; }
+.presentation-panel dl { display: grid; gap: 12px; margin: 22px 0; }
+.presentation-panel dl > div { padding: 12px 15px; border-radius: 10px; background: var(--subtle); }
+.presentation-panel dt { color: var(--navy); font: 680 20px/1.25 var(--mono); }
+.presentation-panel dd { margin: 5px 0 0; font-size: 20px; line-height: 1.28; }
+.presentation-panel p.presentation-note { color: var(--muted); font-size: 18px; line-height: 1.4; }
+.presentation-section-title {
+  display: grid;
+  height: 100%;
+  margin: 0;
+  place-items: center;
+  color: var(--navy);
+  font: 800 70px/1.1 var(--sans);
+  letter-spacing: -.035em;
+  text-align: center;
+}

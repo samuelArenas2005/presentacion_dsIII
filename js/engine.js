@@ -41,6 +41,7 @@
 
   /* ---------------- Lightbox con Zoom HD + Mover/Arrastrar + Sync ---------------- */
   let lbZoom = 1;
+  let lbLocal = false;
   let lbPanTimer = null;
   let lbSuppressScroll = false;
 
@@ -66,10 +67,11 @@
   function setLbZoom(nextZoom, broadcast = true) {
     lbZoom = Math.max(1, Math.min(3, +nextZoom.toFixed(2)));
     applyLbZoom();
-    if (broadcast) sendSync({ type: 'lb', action: 'zoom', zoom: lbZoom });
+    if (broadcast && !lbLocal) sendSync({ type: 'lb', action: 'zoom', zoom: lbZoom });
   }
   function openLightbox(src, title, caption) {
     lbZoom = 1;
+    lbLocal = src.startsWith('blob:');
     lbTitle.textContent = title || '';
     lbCap.textContent = caption || '';
     const isSvg = /\.svg(\?|$)/i.test(src);
@@ -80,14 +82,15 @@
     }
     applyLbZoom();
     document.body.classList.add('show-lightbox');
-    sendSync({ type: 'lb', action: 'open', src, title: title || '', caption: caption || '' });
+    if (!lbLocal) sendSync({ type: 'lb', action: 'open', src, title: title || '', caption: caption || '' });
   }
   function closeLightbox() {
     if (!document.body.classList.contains('show-lightbox')) return;
     document.body.classList.remove('show-lightbox');
     lbBody.innerHTML = '';
     lbZoom = 1;
-    sendSync({ type: 'lb', action: 'close' });
+    if (!lbLocal) sendSync({ type: 'lb', action: 'close' });
+    lbLocal = false;
   }
   window.openLightbox = openLightbox;
   window.closeLightbox = closeLightbox;
@@ -143,10 +146,11 @@
 
   // Sincronizar desplazamiento (pan) de la imagen ampliada en tiempo real
   lbBody?.addEventListener('scroll', () => {
-    if (lbSuppressScroll || suppressSync || !document.body.classList.contains('show-lightbox')) return;
+    if (lbLocal || lbSuppressScroll || suppressSync || !document.body.classList.contains('show-lightbox')) return;
     if (lbPanTimer) return;
     lbPanTimer = setTimeout(() => {
       lbPanTimer = null;
+      if (lbLocal || !document.body.classList.contains('show-lightbox')) return;
       const maxX = Math.max(1, lbBody.scrollWidth - lbBody.clientWidth);
       const maxY = Math.max(1, lbBody.scrollHeight - lbBody.clientHeight);
       sendSync({
@@ -470,6 +474,8 @@
       return;
     }
     if (document.body.classList.contains('show-lightbox')) return;
+    if (e.code === 'Tab' && window.SCENES[sceneIdx]?.captureKeyboard && !overview) return;
+    if (e.code === 'Enter' && e.target.closest?.('a[href]')) return;
 
     if (e.code === 'Space' || e.code === 'ArrowRight' || e.code === 'PageDown' || e.code === 'Enter') {
       e.preventDefault();

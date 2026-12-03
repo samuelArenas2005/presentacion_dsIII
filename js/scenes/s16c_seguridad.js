@@ -5,15 +5,15 @@ window.SCENES = window.SCENES || [];
 window.SCENES.push({
   id: 's16c_seguridad',
   num: '',
-  phase: 'Fase 3 · Seguridad',
+  phase: 'Pruebas de seguridad',
   kicker: 'Fase 3 · Desarrollo · Pruebas de Seguridad en AWS',
   title: 'Tabla de Hallazgos de Seguridad en AWS',
-  sub: 'Revisamos el servidor de producción, encontramos un punto débil, lo corregimos y volvimos a revisar.',
-  pos: { x: 12000, y: 6200 },
+  sub: 'Dos hallazgos de OWASP ZAP y el resultado después de las correcciones',
+  pos: { x: 24000, y: 6200 },
   beats: [
     /* ── Beat 1: Tabla de hallazgos del curso ── */
     {
-      caption: '<b>Prueba de seguridad en AWS:</b> revisamos nuestro servidor con <b>OWASP ZAP</b> en modo pasivo (solo observa, no ataca) y llenamos la tabla de hallazgos del curso.',
+      caption: '<b>Pruebas con OWASP ZAP:</b> la primera fila corresponde al análisis baseline de la EC2; la segunda, a la revisión de la API en Docker local.',
       run(kit, tl, at) {
         const th = 'background:#0f2942;color:#fff;font:700 14.5px/1.3 var(--sans);text-align:left;padding:14px 14px;vertical-align:bottom';
         const td = 'padding:18px 14px;vertical-align:top;border-top:1px solid var(--line);font:500 16.5px/1.45 var(--sans);color:var(--ink2)';

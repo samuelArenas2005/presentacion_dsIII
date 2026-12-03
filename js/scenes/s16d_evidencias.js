@@ -1,24 +1,17 @@
 /* =========================================================================
    Escenas · Evidencia de seguridad por fila de la tabla (ID 1 y ID 2)
-   Mismo formato de 5 recuadros: comando, resultado, corrección, antes, después.
-   Para llenar la fila 2: editar el objeto FILA_2 y poner las capturas en
-   assets/evidencias/ con los nombres de antes/despues.
+   Alcance, resultado, corrección y capturas de antes/después.
    ========================================================================= */
 window.SCENES = window.SCENES || [];
 (function () {
-  const PEND = '<span style="color:#94a3b8;font-style:italic">Por completar</span>';
-
   const FILA_1 = {
     id: 's16d_ev_fila1',
     titulo: 'Evidencia · Fila 1: Cabecera HSTS en el Nginx de la EC2',
     sub: 'OWASP ZAP (modo pasivo) sobre fleetops-telemetria.duckdns.org · Responsable: Ana Sofía',
-    pos: { x: 14400, y: 6200 },
-    comandoTitulo: 'Comando de ZAP (Docker, escaneo baseline)',
-    comando: [
-      'docker run --rm -v "$(pwd)":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \\',
-      '  zap-baseline.py -t https://fleetops-telemetria.duckdns.org -r zap_fila1_antes.html',
-    ],
-    comandoNota: 'Escaneo <b>pasivo</b>: solo revisa las respuestas, sin ataques ni saturación, según la política de pruebas de AWS.',
+    pos: { x: 24000, y: 7750 },
+    metodoTitulo: 'Alcance de la revisión',
+    metodo: ['OWASP ZAP Baseline · Nginx en EC2'],
+    metodoNota: 'El informe del equipo registra la alerta de HSTS en las respuestas HTTPS revisadas.',
     antesRegla: 'WARN-NEW: Strict-Transport-Security Header Not Set [10035]',
     antesConteo: '<b>4</b> advertencias · 0 fallas',
     despuesRegla: 'PASS: Strict-Transport-Security Header [10035]',
@@ -42,13 +35,10 @@ window.SCENES = window.SCENES || [];
     id: 's16e_ev_fila2',
     titulo: 'Evidencia · Fila 2: Cabeceras de seguridad en la API',
     sub: 'OWASP ZAP (escaneo de API con openapi.json) en entorno local con Docker · Responsable: Sara',
-    pos: { x: 16800, y: 6200 },
-    comandoTitulo: 'Comando de ZAP (Docker, escaneo de API)',
-    comando: [
-      'docker run --rm -v "$(pwd)":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \\',
-      '  zap-api-scan.py -t http://host.docker.internal:8000/openapi.json -f openapi -r zap-api-report.html',
-    ],
-    comandoNota: 'ZAP lee el <code>openapi.json</code> y prueba los endpoints del microservicio corriendo en Docker.',
+    pos: { x: 21600, y: 7750 },
+    metodoTitulo: 'Alcance de la revisión',
+    metodo: ['OWASP ZAP · OpenAPI del microservicio en Docker local'],
+    metodoNota: 'Esta evidencia corresponde al entorno local, no a la EC2. Se compararon las alertas de cabeceras antes y después del cambio.',
     antesRegla: 'WARN: X-Content-Type-Options [10021]<br>WARN: Cross-Origin-Resource-Policy [90004]',
     antesConteo: '<b>3</b> alertas bajas · 0 fallas',
     despuesRegla: 'Las reglas 10021 y 90004 ya no aparecen en el reporte',
@@ -84,19 +74,19 @@ window.SCENES = window.SCENES || [];
     return {
       id: D.id,
       num: '',
-      phase: 'Fase 3 · Seguridad',
+      phase: 'Pruebas de seguridad',
       kicker: 'Fase 3 · Pruebas de Seguridad en AWS · Evidencia',
       title: D.titulo,
       sub: D.sub,
       pos: D.pos,
       beats: [
         {
-          caption: '<b>Cómo lo encontramos y cómo lo corregimos:</b> el comando que se usó, lo que dijo la herramienta antes y después, y el cambio que se hizo.',
+          caption: '<b>Cómo lo encontramos y cómo lo corregimos:</b> el alcance, lo que reportó la herramienta antes y después, y el cambio aplicado.',
           run(kit, tl, at) {
             kit.box(p + '_1', {
               x: 84, y: 184, w: 960, h: 214, cls: 'card', style: card,
-              html: head(1, D.comandoTitulo) + dark(D.comando, 14.5)
-                + `<div style="font:500 14.5px/1.4 var(--sans);color:var(--muted)">${D.comandoNota}</div>`,
+              html: head(1, D.metodoTitulo) + dark(D.metodo, 14.5)
+                + `<div style="font:500 14.5px/1.4 var(--sans);color:var(--muted)">${D.metodoNota}</div>`,
             });
             const caja = (bg, bd, c, lbl, regla, conteo) => `
               <div style="flex:1;background:${bg};border:1.5px solid ${bd};border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:8px">
@@ -120,7 +110,7 @@ window.SCENES = window.SCENES || [];
           },
         },
         {
-          caption: '<b>Antes y después:</b> las capturas del servidor muestran el cambio (clic para ampliar).',
+          caption: '<b>Antes y después:</b> hacé clic en las capturas para comparar la evidencia.',
           run(kit, tl, at) {
             const ev = (n, t, file, nota, bg) => head(n, t) + foto(file, t, bg)
               + `<div style="font:500 13.5px/1.4 var(--sans);color:var(--muted)">${nota}</div>`;

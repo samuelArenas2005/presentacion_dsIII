@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="690" viewBox="0 0 1340 690" role="img" aria-labelledby="title desc">
+  <title id="title">Suscripciones confirmadas de fleetops-eventos</title>
+  <desc id="desc">Transcripción de una captura de la consola indicada por el equipo. Se omiten el correo y los identificadores de cuenta.</desc>
+  <rect width="1340" height="690" rx="28" fill="#f8fafc"/>
+  <text x="58" y="72" fill="#2563eb" font-family="sans-serif" font-size="21" font-weight="700">AWS SNS · TRANSCRIPCIÓN DE LA CAPTURA</text>
+  <text x="58" y="137" fill="#0f2942" font-family="sans-serif" font-size="58" font-weight="800">fleetops-eventos</text>
+  <text x="58" y="184" fill="#475569" font-family="sans-serif" font-size="26">5 suscripciones confirmadas · Región us-east-2</text>
+  <rect x="56" y="214" width="1228" height="341" rx="16" fill="#fff" stroke="#e2e8f0"/>
+  <path d="M57 264H1283M57 322H1283M57 380H1283M57 438H1283M57 496H1283" stroke="#e2e8f0" stroke-width="2"/>
+  <g fill="#334155" font-family="sans-serif" font-size="20" font-weight="700">
+    <text x="82" y="247">DESTINO</text>
+    <text x="738" y="247">PROTOCOLO</text>
+    <text x="1010" y="247">ESTADO</text>
+  </g>
+  <g fill="#0f2942" font-family="monospace" font-size="24">
+    <text x="82" y="301">telemetria-eventos</text>
+    <text x="82" y="359">reporting_queue</text>
+    <text x="82" y="417">vehicles_queue</text>
+    <text x="82" y="475">assignments_routes_queue</text>
+    <text x="82" y="533">Correo omitido</text>
+    <text x="738" y="301">SQS</text>
+    <text x="738" y="359">SQS</text>
+    <text x="738" y="417">SQS</text>
+    <text x="738" y="475">SQS</text>
+    <text x="738" y="533">EMAIL-JSON</text>
+  </g>
+  <g fill="#047857" font-family="sans-serif" font-size="24" font-weight="700">
+    <text x="1010" y="301">Confirmada</text>
+    <text x="1010" y="359">Confirmada</text>
+    <text x="1010" y="417">Confirmada</text>
+    <text x="1010" y="475">Confirmada</text>
+    <text x="1010" y="533">Confirmada</text>
+  </g>
+  <text x="58" y="615" fill="#475569" font-family="sans-serif" font-size="23">El listado no muestra qué tipos acepta cada filtro ni confirma el procesamiento.</text>
+  <text x="58" y="651" fill="#64748b" font-family="sans-serif" font-size="21">Fuente: captura de la consola proporcionada por el equipo. Identificadores de cuenta omitidos.</text>
+</svg>

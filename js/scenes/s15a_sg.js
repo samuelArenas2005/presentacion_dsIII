@@ -5,11 +5,11 @@ window.SCENES = window.SCENES || [];
 window.SCENES.push({
   id: 's15a_sg',
   num: '',
-  phase: 'Fase 3 · Desarrollo',
+  phase: 'Infraestructura y mensajería',
   kicker: 'Fase 3 · Desarrollo · Seguridad de Red en AWS',
   title: 'Security Groups en AWS EC2',
   sub: 'Firewalls virtuales stateful que controlan el tráfico entrante y saliente de la instancia y sus puertos.',
-  pos: { x: 16800, y: 4650 },
+  pos: { x: 14400, y: 6200 },
   beats: [
     /* ── Beat 1: Flujo de red + ¿Qué son? + Puertos ── */
     {

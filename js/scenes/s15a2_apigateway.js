@@ -5,11 +5,11 @@ window.SCENES = window.SCENES || [];
 window.SCENES.push({
   id: 's15a2_apigateway',
   num: '',
-  phase: 'Fase 3 · Desarrollo',
+  phase: 'Infraestructura y mensajería',
   kicker: 'Fase 3 · Desarrollo · Puerta de Entrada y Seguridad',
   title: 'API Gateway, Cognito y Enrutamiento',
   sub: 'Puerta de entrada única para todos los microservicios con Rate Limiting, validación JWT y roles en AWS Cognito.',
-  pos: { x: 24000, y: 4650 },
+  pos: { x: 12000, y: 6200 },
   beats: [
     /* ── Beat 1: Flujo de petición + Concepto + Rutas ── */
     {
